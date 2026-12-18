@@ -1,0 +1,22 @@
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fafafa}
+header{background:#1d2b3a;color:#fff;padding:12px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header .brand{font-weight:bold;font-size:20px;letter-spacing:1px}
+header nav a{color:#dfe8f1;text-decoration:none;margin-right:16px;font-size:14px}
+header nav a:hover{text-decoration:underline}
+header .user{margin-left:auto;font-size:13px}
+main{max-width:1000px;margin:0 auto;padding:20px}
+.hero{background:linear-gradient(120deg,#2878c4,#7fb2e5);color:#fff;border-radius:8px;padding:40px 24px;margin-bottom:20px}
+.hero h1{margin:0 0 8px}
+.slot{min-height:20px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px;text-align:center}
+.card .pic{height:140px;border-radius:4px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold}
+.card .name{font-weight:bold}.card .price{color:#555;margin:6px 0 10px}
+button,.btn{background:#2878c4;color:#fff;border:0;padding:8px 18px;border-radius:4px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+button.secondary{background:#6b7785}button.danger{background:#b3402f}
+table.cart{width:100%;border-collapse:collapse;background:#fff}
+table.cart td,table.cart th{border-bottom:1px solid #ddd;padding:10px;text-align:left}
+input[type=email]{padding:8px;width:280px;max-width:100%}
+.log{background:#101820;color:#b6f0c2;font:12px monospace;padding:10px;margin-top:30px;border-radius:6px;max-height:220px;overflow:auto;white-space:pre-wrap}
+.ecid{font:12px monospace;color:#555;margin-top:10px;word-break:break-all}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
