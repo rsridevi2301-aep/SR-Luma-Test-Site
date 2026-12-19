@@ -59,6 +59,7 @@
   // ---- Send an event ----
   function send(xdm, label, render) {
     xdm.identityMap = identityMap();
+    if (email()) xdm.personalEmail = { address: email() };
     var opts = { xdm: xdm };
     if (render) opts.renderDecisions = true;
     return alloy("sendEvent", opts).then(function (r) {
