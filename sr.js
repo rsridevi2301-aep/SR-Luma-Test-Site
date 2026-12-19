@@ -75,16 +75,39 @@
   }
 
   // ---- Send an event ----
-  function send(xdm, label, render) {
+  function send(xdm, label, render, surfaces) {
     xdm.identityMap = identityMap();
     if (email()) xdm.personalEmail = { address: email() };
     var opts = { xdm: xdm };
     if (render) opts.renderDecisions = true;
+    if (surfaces && surfaces.length) opts.personalization = { surfaces: surfaces };
     return alloy("sendEvent", opts).then(function (r) {
       var n = (r && r.propositions) ? r.propositions.length : 0;
       log("SENT " + label + " OK (propositions returned: " + n + ")");
       return r;
     }).catch(function (e) { log("ERROR " + label + ": " + (e && e.message || e)); });
+  }
+
+
+  // ---- Show the code-based-experience (HTML) offers in the page ----
+  function renderOffers(r) {
+    var props = (r && r.propositions) || [];
+    log("Offers returned for this page: " + props.length + (props.length ? " (scopes: " + props.map(function (p) { return p.scope; }).join(" | ") + ")" : ""));
+    var shown = [];
+    props.forEach(function (p) {
+      var loc = (p.scope || "").split("#")[1];
+      var el = loc && document.getElementById(loc);
+      if (!el || !p.items || !p.items.length) { log("No place on the page for scope " + p.scope); return; }
+      var c = (p.items[0].data || {}).content;
+      if (typeof c !== "string") { log("Offer for #" + loc + " is not HTML text"); return; }
+      el.innerHTML = c;
+      shown.push({ id: p.id, scope: p.scope, scopeDetails: p.scopeDetails });
+      log("RENDERED offer in #" + loc);
+    });
+    if (shown.length) {
+      send({ eventType: "decisioning.propositionDisplay",
+             _experience: { decisioning: { propositions: shown, propositionEventType: { display: 1 } } } }, "OFFER DISPLAYED");
+    }
   }
 
   // ---- Actions ----
@@ -181,10 +204,13 @@
     });
 
     // Page view: this also asks for and renders the web offers (code-based experiences)
+    var surfaces = [];
+    if (document.getElementById("sr-offer-section")) surfaces.push("#sr-offer-section");
+    if (document.getElementById("sr-offer-top-banner")) surfaces.push("#sr-offer-top-banner");
     send({
       eventType: "web.webpagedetails.pageViews",
       web: { webPageDetails: { name: document.title, URL: location.href } }
-    }, "PAGE VIEW " + location.pathname, true);
+    }, "PAGE VIEW " + location.pathname + " surfaces=" + surfaces.join(","), false, surfaces).then(renderOffers);
 
     alloy("getIdentity").then(function (r) {
       var e = r && r.identity && r.identity.ECID;
