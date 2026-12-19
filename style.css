@@ -10,7 +10,9 @@ main{max-width:1000px;margin:0 auto;padding:20px}
 .slot{min-height:20px;margin:16px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px;text-align:center}
-.card .pic{height:140px;border-radius:4px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold}
+.card .pic{width:100%;height:auto;border-radius:4px;margin-bottom:10px;display:block}
+.section-title{margin:24px 0 6px}
+.offers-box{border:1px dashed #b8c4d0;border-radius:6px;padding:8px;background:#fff}
 .card .name{font-weight:bold}.card .price{color:#555;margin:6px 0 10px}
 button,.btn{background:#2878c4;color:#fff;border:0;padding:8px 18px;border-radius:4px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
 button.secondary{background:#6b7785}button.danger{background:#b3402f}
