@@ -17,16 +17,34 @@
   };
   var COLOR = { Women: "#c4528a", Men: "#2f6f9f", Equipment: "#4c8a5a" };
   var PRODUCTS = [
-    { sku: "Women101", name: "Radiant Jacket", price: 59, cat: "Women" },
-    { sku: "Women102", name: "Breeze Tee", price: 29, cat: "Women" },
-    { sku: "Women103", name: "Trail Leggings", price: 45, cat: "Women" },
-    { sku: "Men101", name: "Summit Hoodie", price: 65, cat: "Men" },
-    { sku: "Men102", name: "Everyday Tee", price: 25, cat: "Men" },
-    { sku: "Men103", name: "Stride Shorts", price: 35, cat: "Men" },
-    { sku: "Equipment101", name: "Yoga Mat", price: 30, cat: "Equipment" },
-    { sku: "Equipment102", name: "Water Bottle", price: 15, cat: "Equipment" },
-    { sku: "Equipment103", name: "Resistance Bands", price: 20, cat: "Equipment" }
+    { shape: "jacket", sku: "Women101", name: "Radiant Jacket", price: 59, cat: "Women" },
+    { shape: "tee", sku: "Women102", name: "Breeze Tee", price: 29, cat: "Women" },
+    { shape: "legs", sku: "Women103", name: "Trail Leggings", price: 45, cat: "Women" },
+    { shape: "hoodie", sku: "Men101", name: "Summit Hoodie", price: 65, cat: "Men" },
+    { shape: "tee", sku: "Men102", name: "Everyday Tee", price: 25, cat: "Men" },
+    { shape: "shorts", sku: "Men103", name: "Stride Shorts", price: 35, cat: "Men" },
+    { shape: "mat", sku: "Equipment101", name: "Yoga Mat", price: 30, cat: "Equipment" },
+    { shape: "bottle", sku: "Equipment102", name: "Water Bottle", price: 15, cat: "Equipment" },
+    { shape: "bands", sku: "Equipment103", name: "Resistance Bands", price: 20, cat: "Equipment" }
   ];
+
+
+  // ---- Self-contained product pictures (SVG) ----
+  var SHAPES = {
+    tee: '<path d="M60 30 L85 20 Q100 35 115 20 L140 30 L162 56 L140 68 L135 58 L135 118 L65 118 L65 58 L60 68 L38 56 Z"/>',
+    jacket: '<path d="M60 28 L86 18 L100 30 L114 18 L140 28 L166 90 L146 96 L136 62 L136 120 L64 120 L64 62 L54 96 L34 90 Z"/><line x1="100" y1="30" x2="100" y2="120" stroke="#0003" stroke-width="3"/>',
+    hoodie: '<path d="M60 34 L84 26 Q100 44 116 26 L140 34 L164 92 L144 98 L136 66 L136 120 L64 120 L64 66 L56 98 L36 92 Z"/><circle cx="100" cy="30" r="14" fill="none" stroke="#0004" stroke-width="3"/>',
+    legs: '<path d="M70 20 H130 L136 122 H108 L100 58 L92 122 H64 Z"/>',
+    shorts: '<path d="M64 34 H136 L142 100 H108 L100 70 L92 100 H58 Z"/>',
+    mat: '<rect x="40" y="46" width="120" height="48" rx="24"/><circle cx="64" cy="70" r="18" fill="none" stroke="#0004" stroke-width="4"/>',
+    bottle: '<rect x="82" y="16" width="36" height="16" rx="4"/><rect x="72" y="34" width="56" height="94" rx="16"/>',
+    bands: '<circle cx="78" cy="72" r="34" fill="none" stroke="#fff" stroke-width="12"/><circle cx="122" cy="72" r="34" fill="none" stroke="#ffffffaa" stroke-width="12"/>'
+  };
+  function art(p) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><rect width="200" height="140" fill="' + COLOR[p.cat] + '"/>' +
+      '<g fill="#ffffffee">' + SHAPES[p.shape] + '</g></svg>';
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
 
   // ---- Small storage helpers ----
   function get(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -140,7 +158,7 @@
     if (!box) return;
     var cat = document.body.getAttribute("data-category");
     box.innerHTML = PRODUCTS.filter(function (p) { return p.cat === cat; }).map(function (p) {
-      return '<div class="card"><div class="pic" style="background:' + COLOR[p.cat] + '">' + p.cat + '</div><div class="name">' + p.name +
+      return '<div class="card"><img class="pic" alt="' + p.name + '" src="' + art(p) + '"><div class="name">' + p.name +
         '</div><div class="price">$' + p.price + '</div><button onclick="SR.addToCart(\'' + p.sku + '\')">Add to cart</button></div>';
     }).join("");
   }
