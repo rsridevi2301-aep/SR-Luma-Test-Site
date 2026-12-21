@@ -101,6 +101,8 @@
       var c = (p.items[0].data || {}).content;
       if (typeof c !== "string") { log("Offer for #" + loc + " is not HTML text"); return; }
       el.innerHTML = c;
+      var wrap = el.closest ? el.closest(".offers-wrap") : null;
+      if (wrap) wrap.style.display = "block";
       shown.push({ id: p.id, scope: p.scope, scopeDetails: p.scopeDetails });
       log("RENDERED offer in #" + loc);
     });
